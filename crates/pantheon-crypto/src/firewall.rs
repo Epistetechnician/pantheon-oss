@@ -171,6 +171,20 @@ fn embedded_secret(token: &str) -> Option<(usize, &'static str)> {
         })
 }
 
+pub fn mask_in_place(text: &str) -> (String, usize) {
+    let (masked, redactions) = mask_secrets(text);
+    (masked, redactions.len())
+}
+
+pub fn injection_signals(text: &str) -> Vec<String> {
+    let lower = text.to_ascii_lowercase();
+    INJECTION_SIGNALS
+        .iter()
+        .filter(|sig| lower.contains(*sig))
+        .map(|sig| (*sig).to_string())
+        .collect()
+}
+
 pub fn inspect_egress(
     payload: &str,
     source_taint: TrustLabel,
@@ -178,12 +192,7 @@ pub fn inspect_egress(
 ) -> FirewallVerdict {
     let (masked_payload, redactions) = mask_secrets(payload);
 
-    let lower = payload.to_ascii_lowercase();
-    let prompt_injection_signals: Vec<String> = INJECTION_SIGNALS
-        .iter()
-        .filter(|sig| lower.contains(*sig))
-        .map(|sig| (*sig).to_string())
-        .collect();
+    let prompt_injection_signals = injection_signals(payload);
 
     let (egress_allowed, decision_reason) = if mode == FirewallMode::ParanoidLocalOnly {
         (

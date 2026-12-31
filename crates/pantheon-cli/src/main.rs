@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 
+mod history;
 mod mcp;
+mod proxy;
 
 use std::io::{self, IsTerminal as _, Read as _};
 use std::process::ExitCode;
@@ -29,6 +31,8 @@ Usage: pantheon-cli <command>
   gate FILE                      Decide whether measured gains justify a change
   hook                           Pre-tool hook: read stdin, exit 2 if it holds a secret
   mcp                            Serve mask, verify and gate over stdio MCP
+  proxy [OPTIONS] -- CMD         Wrap any stdio MCP server offline with redaction and signed JSONL receipts
+  verify-history FILE [--signer KEY]  Verify a receipt journal or history bundle offline
   demo                           Sign, verify and tamper-check a sample, offline
   version                        Print the version
 
@@ -86,6 +90,8 @@ fn run(args: &[String]) -> Result<ExitCode, String> {
         }
         "hook" => return hook(),
         "mcp" => mcp::serve(io::stdin().lock(), io::stdout().lock()).map_err(|e| e.to_string())?,
+        "proxy" => return Ok(proxy::run_cli(rest)),
+        "verify-history" => print_json(&verify_history_command(rest)?)?,
         "demo" => print_json(&demo()?)?,
         other => return Err(format!("unknown command '{other}'; run pantheon-cli help")),
     }
@@ -229,6 +235,31 @@ fn gate(request: &GateRequest) -> pantheon_crypto::eprocess::EProcessCertificate
         request.alpha,
         request.min_gain_threshold,
     )
+}
+
+fn verify_history_command(args: &[String]) -> Result<history::HistoryReport, String> {
+    let Some(bundle_path) = args.first() else {
+        return Err("usage: pantheon-cli verify-history FILE [--signer KEY]".into());
+    };
+    let signer_path = match args.get(1).map(String::as_str) {
+        None => None,
+        Some("--signer") => Some(
+            args.get(2)
+                .map(String::as_str)
+                .ok_or("usage: pantheon-cli verify-history FILE [--signer KEY]")?,
+        ),
+        Some(other) => return Err(format!("unexpected argument: {other}")),
+    };
+    if args.len() > 3 {
+        return Err("usage: pantheon-cli verify-history FILE [--signer KEY]".into());
+    }
+    let raw =
+        fs::read_to_string(bundle_path).map_err(|e| format!("cannot read {bundle_path}: {e}"))?;
+    let pinned_signer: Option<HybridPublicKey> = match signer_path {
+        Some(path) => Some(read_json(path)?),
+        None => None,
+    };
+    history::verify_history_json(&raw, pinned_signer.as_ref())
 }
 
 fn demo() -> Result<serde_json::Value, String> {

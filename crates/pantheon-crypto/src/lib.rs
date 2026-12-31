@@ -3,6 +3,8 @@
 pub mod assumption_ladder;
 pub mod eprocess;
 pub mod firewall;
+pub mod inclusion;
+pub mod merkle;
 pub mod receipts;
 pub mod signing;
 

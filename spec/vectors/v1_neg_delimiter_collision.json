@@ -1,0 +1,14 @@
+{
+  "a": {
+    "subsystem": "a|b",
+    "action": "c",
+    "canonical_line": "pantheon.receipt.v1|0|0000000000000000000000000000000000000000000000000000000000000000|a|b|c|HashPqai|83fe82573ab536cf20caf1c78e9801a7debeb96a7f369637f438bb12c0e8021f",
+    "entry_hash_hex": "ee5db74e94ff1aacc748493b1a8012fdc4def4251e31e5b7e00d2df667e2a018"
+  },
+  "b": {
+    "subsystem": "a",
+    "action": "b|c",
+    "canonical_line": "pantheon.receipt.v1|0|0000000000000000000000000000000000000000000000000000000000000000|a|b|c|HashPqai|83fe82573ab536cf20caf1c78e9801a7debeb96a7f369637f438bb12c0e8021f",
+    "entry_hash_hex": "ee5db74e94ff1aacc748493b1a8012fdc4def4251e31e5b7e00d2df667e2a018"
+  }
+}

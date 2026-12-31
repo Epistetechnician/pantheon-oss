@@ -5,14 +5,20 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-description = "Sign and verify hybrid Ed25519 + SLH-DSA receipts, mask secrets, and serve both over MCP."
+description = "Sign and verify hybrid Ed25519 + SLH-DSA receipts, mask secrets, proxy stdio MCP servers offline, and verify receipt histories."
+
+[features]
+default = []
+notary = ["dep:reqwest"]
 
 [dependencies]
 pantheon-crypto.workspace = true
+blake3.workspace = true
 getrandom = "0.2"
 hex.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"], optional = true }
 
 [lints]
 workspace = true

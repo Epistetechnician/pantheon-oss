@@ -12,7 +12,7 @@ Signed receipts, secret masking and scoped keys for software agents. Self-hosted
 Download the binaries for Linux (x86_64) or macOS (Apple silicon) from [Releases](https://github.com/Epistetechnician/pantheon-oss/releases) and check them against `SHA256SUMS`. Or build them with Rust 1.90 or later:
 
 ```bash
-cargo install --locked --git https://github.com/Epistetechnician/pantheon-oss --tag v1.0.0 pantheon-cli pantheon-node
+cargo install --locked --git https://github.com/Epistetechnician/pantheon-oss --tag v1.1.0 pantheon-cli pantheon-node
 ```
 
 ## Sign and verify
@@ -27,6 +27,10 @@ pantheon-cli verify receipt.json --signer signer.json
 Keep the seed secret and backed up: it is the signing key. Without `--signer`, `verify` only shows that the receipt matches the key inside it, not who signed it.
 
 ## Use it with an agent
+
+`pantheon-cli proxy -- node ./server.js` wraps any stdio MCP server offline with local secret masking, optional `--allow-tool` / `--deny-tool` / `--fail-closed-policy` gates, and chained Ed25519 + SLH-DSA JSONL receipts verified by `pantheon-cli verify-history`. See [docs/mcp-wedge-quickstart.md](docs/mcp-wedge-quickstart.md). Build with `--features notary` to enable optional read-only `--notary` checkpoint anchoring.
+
+The receipt wire format (v1 frozen, v2 deterministic CBOR), MCP/A2A/OTel GenAI adapters, conformance vectors, and stdlib verifier live in [spec/](spec/). Run `python3 spec/verify_vector.py` to check all 24 vectors.
 
 `pantheon-cli mcp` is an MCP server over stdio with three tools: `pantheon_mask`, `pantheon_verify` and `pantheon_gate`. For Claude Code:
 

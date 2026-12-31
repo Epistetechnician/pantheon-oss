@@ -1,0 +1,93 @@
+{
+  "schema": "pantheon.history-bundle.v1",
+  "signer": {
+    "algorithm": "Ed25519+SLH-DSA-SHA2-128f",
+    "ed25519_pubkey_hex": "f1373df1dd70ad58bfc8ffbbab0116c30d01430606a039f36e0df5f262761def",
+    "key_id": "lorien-5f0a6d75fd66037a",
+    "slh_dsa_pk_bytes": 32,
+    "slh_dsa_pubkey_hex": "ded2fd2f828c15f5ba48a5ab0b4244b27e81b6f35edf66d89e01314ef610e917"
+  },
+  "entries": [
+    {
+      "action": "bootstrap",
+      "entry_hash_hex": "9bc1cf70f5bcd06fb87d8b91620b5efd67ba071a13a4a7774f888d7017ebc6bc",
+      "payload_digest_hex": "c53842dcbc178687abf20751a37627e1fdf2fafcaf3c1f9c3c1f3a12cbace88f",
+      "prev_hash_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 0,
+      "subsystem": "gateway",
+      "tier": "hash_pqai"
+    },
+    {
+      "action": "inspect",
+      "entry_hash_hex": "c9be8f0940f7e781ff06a3fdb715f708d718577471a9c4df40ae78616d6c9381",
+      "payload_digest_hex": "b269e81fe715b26851a8fcde30d52351a39ecedc7d4131c3e44e5ee96155daf8",
+      "prev_hash_hex": "9bc1cf70f5bcd06fb87d8b91620b5efd67ba071a13a4a7774f888d7017ebc6bc",
+      "seq": 1,
+      "subsystem": "firewall",
+      "tier": "hash_pqai"
+    },
+    {
+      "action": "attenuate",
+      "entry_hash_hex": "39f5ceb59dc0c288ad4de42e0493cdf0f424b0c4dd6246eeb7be93a8b7deb617",
+      "payload_digest_hex": "253cf1438bf37c8e047453340957a44e9c4a7e79f3cdf8568c7fbd03c7578d40",
+      "prev_hash_hex": "c9be8f0940f7e781ff06a3fdb715f708d718577471a9c4df40ae78616d6c9381",
+      "seq": 2,
+      "subsystem": "capability",
+      "tier": "hash_pqai"
+    },
+    {
+      "action": "seal",
+      "entry_hash_hex": "a18a20d8313bc832c5b2900328ecb890a67007d4ee8b6ea3dac09702faad6f3a",
+      "payload_digest_hex": "905cb71c816953a45d078fd4699a4dcae9471d2bc22230ad3d68a9c5b95685c0",
+      "prev_hash_hex": "39f5ceb59dc0c288ad4de42e0493cdf0f424b0c4dd6246eeb7be93a8b7deb617",
+      "seq": 3,
+      "subsystem": "checkpoint",
+      "tier": "hash_pqai"
+    }
+  ],
+  "canonical_lines": [
+    "pantheon.receipt.v1|0|0000000000000000000000000000000000000000000000000000000000000000|gateway|bootstrap|HashPqai|c53842dcbc178687abf20751a37627e1fdf2fafcaf3c1f9c3c1f3a12cbace88f",
+    "pantheon.receipt.v1|1|9bc1cf70f5bcd06fb87d8b91620b5efd67ba071a13a4a7774f888d7017ebc6bc|firewall|inspect|HashPqai|b269e81fe715b26851a8fcde30d52351a39ecedc7d4131c3e44e5ee96155daf8",
+    "pantheon.receipt.v1|2|c9be8f0940f7e781ff06a3fdb715f708d718577471a9c4df40ae78616d6c9381|capability|attenuate|HashPqai|253cf1438bf37c8e047453340957a44e9c4a7e79f3cdf8568c7fbd03c7578d40",
+    "pantheon.receipt.v1|3|39f5ceb59dc0c288ad4de42e0493cdf0f424b0c4dd6246eeb7be93a8b7deb617|checkpoint|seal|HashPqai|905cb71c816953a45d078fd4699a4dcae9471d2bc22230ad3d68a9c5b95685c0"
+  ],
+  "expected_head_hash_hex": "a18a20d8313bc832c5b2900328ecb890a67007d4ee8b6ea3dac09702faad6f3a",
+  "checkpoints": [
+    {
+      "canonical_payload": "pantheon.ledger-checkpoint.v1|size=4|root=bef69334ed7615f1d2bdd230f9fdfc9b227094dc42e0acc64f6ffba21dc1182f|epoch=1767139800",
+      "hybrid_signature": {
+        "algorithm": "Ed25519+SLH-DSA-SHA2-128f",
+        "ed25519_pubkey_hex": "f1373df1dd70ad58bfc8ffbbab0116c30d01430606a039f36e0df5f262761def",
+        "ed25519_sig_hex": "93b830cf28388bfb184672938ccf1f24f688cc232dc431cda2a1383b3401fa99be7d1fbf6cb8b96baad1d6c2106670354c4594ce85b588b27f4db5544e073206",
+        "key_id": "lorien-5f0a6d75fd66037a",
+        "message_sha256_hex": "563883880d133be7389f885ba8c519c86fd6e2e4e5715d7ec9538817b9a6ce54",
+        "slh_dsa_pubkey_hex": "ded2fd2f828c15f5ba48a5ab0b4244b27e81b6f35edf66d89e01314ef610e917",
+        "slh_dsa_sig_bytes": 17088,
+        "slh_dsa_sig_sha256_hex": "33401fffe5132d2dabc8e5df3137723c3e8a1902d0215ad6ac8c9645c609d028"
+      },
+      "claimed_pq_verified": true
+    }
+  ],
+  "consistency_proofs": [
+    {
+      "first": 2,
+      "second": 4,
+      "first_root": "59e4c2ffde7697627e03ebf64d59bb64c99b59db46a13a81b74915962e52909a",
+      "second_root": "bef69334ed7615f1d2bdd230f9fdfc9b227094dc42e0acc64f6ffba21dc1182f",
+      "path": [
+        "e1a4e5bf5f9cff41e46a29728472981fd99196e12a5718c228a31549f6d67258"
+      ]
+    }
+  ],
+  "inclusion_proofs": [
+    {
+      "index": 2,
+      "size": 4,
+      "root": "bef69334ed7615f1d2bdd230f9fdfc9b227094dc42e0acc64f6ffba21dc1182f",
+      "path": [
+        "42eece1a24103b0929944ea52a3738baac3c4074c5e65b8b165de8b3d686b4fe",
+        "59e4c2ffde7697627e03ebf64d59bb64c99b59db46a13a81b74915962e52909a"
+      ]
+    }
+  ]
+}

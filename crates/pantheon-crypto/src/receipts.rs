@@ -61,6 +61,20 @@ pub struct ReceiptEntry {
     pub entry_hash_hex: String,
 }
 
+impl ReceiptEntry {
+    pub fn canonical_line(&self) -> String {
+        format!(
+            "pantheon.receipt.v1|{}|{}|{}|{}|{:?}|{}",
+            self.seq,
+            self.prev_hash_hex,
+            self.subsystem,
+            self.action,
+            self.tier,
+            self.payload_digest_hex
+        )
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct CustodyLedger {
     entries: Vec<ReceiptEntry>,
@@ -118,8 +132,12 @@ impl CustodyLedger {
     }
 
     pub fn verify_chain(&self) -> Result<usize, CustodyError> {
+        Self::verify_entries(&self.entries)
+    }
+
+    pub fn verify_entries(entries: &[ReceiptEntry]) -> Result<usize, CustodyError> {
         let mut expected_prev = "0".repeat(64);
-        for (idx, entry) in self.entries.iter().enumerate() {
+        for (idx, entry) in entries.iter().enumerate() {
             if entry.seq != idx as u64 {
                 return Err(CustodyError::ChainTampered {
                     seq: entry.seq,
@@ -148,7 +166,7 @@ impl CustodyLedger {
             }
             expected_prev = entry.entry_hash_hex.clone();
         }
-        Ok(self.entries.len())
+        Ok(entries.len())
     }
 
     fn compute_entry_hash(

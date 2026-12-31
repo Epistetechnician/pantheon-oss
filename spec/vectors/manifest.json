@@ -1,0 +1,143 @@
+{
+  "spec_version": "v1-live/v2-draft",
+  "source_commit": "dd87183",
+  "vectors": [
+    {
+      "file": "v1_valid_chain.json",
+      "kind": "v1_chain",
+      "expect": "pass"
+    },
+    {
+      "file": "v1_valid_attenuation.json",
+      "kind": "v1_attenuation",
+      "expect": "pass"
+    },
+    {
+      "file": "v1_neg_tampered_field.json",
+      "kind": "v1_chain",
+      "expect": "fail",
+      "expected_error": "entry_hash_mismatch"
+    },
+    {
+      "file": "v1_neg_delimiter_collision.json",
+      "kind": "v1_collision",
+      "expect": "fail",
+      "expected_error": "delimiter_collision"
+    },
+    {
+      "file": "v1_neg_broken_prev_hash.json",
+      "kind": "v1_chain",
+      "expect": "fail",
+      "expected_error": "broken_prev_hash"
+    },
+    {
+      "file": "v1_neg_truncated_chain.json",
+      "kind": "v1_chain",
+      "expect": "fail",
+      "expected_error": "truncated_chain"
+    },
+    {
+      "file": "v1_neg_ed25519_only_mislabeled_pq.json",
+      "kind": "v1_chain",
+      "expect": "fail",
+      "expected_error": "pq_claim_without_full_slh_dsa"
+    },
+    {
+      "file": "v1_neg_attenuation_widened.json",
+      "kind": "v1_attenuation",
+      "expect": "fail",
+      "expected_error": "capability_widened"
+    },
+    {
+      "file": "v1_neg_bad_consistency_proof.json",
+      "kind": "v1_chain",
+      "expect": "fail",
+      "expected_error": "invalid_consistency_proof"
+    },
+    {
+      "file": "v2_valid_envelope.json",
+      "kind": "v2_json",
+      "expect": "pass"
+    },
+    {
+      "file": "v2_valid_envelope.cbor.hex",
+      "kind": "v2_cbor_hex",
+      "expect": "pass"
+    },
+    {
+      "file": "v2_valid_envelope.cbor",
+      "kind": "v2_cbor_bin",
+      "expect": "pass"
+    },
+    {
+      "file": "v2_valid_no_delimiter_collision.cbor.hex",
+      "kind": "v2_cbor_pair_hex",
+      "expect": "pass"
+    },
+    {
+      "file": "v2_valid_ed25519_only_honest.json",
+      "kind": "v2_json",
+      "expect": "pass"
+    },
+    {
+      "file": "v2_neg_duplicate_map_key.cbor.hex",
+      "kind": "v2_cbor_raw_hex",
+      "expect": "fail",
+      "expected_error": "cbor_duplicate_key"
+    },
+    {
+      "file": "v2_neg_float64.cbor.hex",
+      "kind": "v2_cbor_raw_hex",
+      "expect": "fail",
+      "expected_error": "cbor_float_forbidden"
+    },
+    {
+      "file": "v2_neg_float16.cbor.hex",
+      "kind": "v2_cbor_raw_hex",
+      "expect": "fail",
+      "expected_error": "cbor_float_forbidden"
+    },
+    {
+      "file": "v2_neg_unsorted_map_keys.cbor.hex",
+      "kind": "v2_cbor_raw_hex",
+      "expect": "fail",
+      "expected_error": "cbor_unsorted_keys"
+    },
+    {
+      "file": "v2_neg_non_canonical_int.cbor.hex",
+      "kind": "v2_cbor_raw_hex",
+      "expect": "fail",
+      "expected_error": "cbor_non_canonical_int"
+    },
+    {
+      "file": "v2_neg_indefinite_array.cbor.hex",
+      "kind": "v2_cbor_raw_hex",
+      "expect": "fail",
+      "expected_error": "cbor_indefinite_length"
+    },
+    {
+      "file": "v2_neg_trailing_bytes.cbor.hex",
+      "kind": "v2_cbor_raw_hex",
+      "expect": "fail",
+      "expected_error": "cbor_trailing_bytes"
+    },
+    {
+      "file": "v2_neg_duplicate_key_json.json",
+      "kind": "v2_json",
+      "expect": "fail",
+      "expected_error": "json_duplicate_key"
+    },
+    {
+      "file": "v2_neg_float_json.json",
+      "kind": "v2_json",
+      "expect": "fail",
+      "expected_error": "json_float_forbidden"
+    },
+    {
+      "file": "v2_neg_ed25519_only_mislabeled_pq.cbor.hex",
+      "kind": "v2_cbor_hex",
+      "expect": "fail",
+      "expected_error": "pq_claim_without_full_slh_dsa"
+    }
+  ]
+}

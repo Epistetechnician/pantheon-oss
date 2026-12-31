@@ -1,0 +1,37 @@
+{
+  "grants": [
+    {
+      "allow_egress": false,
+      "attenuation_depth": 0,
+      "expires_epoch_s": 1900000000,
+      "grant_id": "grant-root",
+      "max_cpu_millis": 2000,
+      "max_mem_mib": 1024,
+      "max_timeout_secs": 60,
+      "room_id": "room-01",
+      "subject": "agent-alpha"
+    },
+    {
+      "allow_egress": false,
+      "attenuation_depth": 1,
+      "expires_epoch_s": 1850000000,
+      "grant_id": "grant-child-1",
+      "max_cpu_millis": 1000,
+      "max_mem_mib": 512,
+      "max_timeout_secs": 30,
+      "room_id": "room-01",
+      "subject": "agent-alpha"
+    },
+    {
+      "allow_egress": true,
+      "attenuation_depth": 2,
+      "expires_epoch_s": 1800000000,
+      "grant_id": "grant-child-2",
+      "max_cpu_millis": 500,
+      "max_mem_mib": 256,
+      "max_timeout_secs": 15,
+      "room_id": "room-01",
+      "subject": "agent-alpha"
+    }
+  ]
+}

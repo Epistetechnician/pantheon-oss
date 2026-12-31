@@ -26,3 +26,4 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
       - run: cargo run --locked -p pantheon-cli -- demo
+      - run: python3 spec/verify_vector.py
