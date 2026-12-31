@@ -145,7 +145,10 @@ impl HeuristicArtifact {
 }
 
 fn is_valid_hex_64(value: &str) -> bool {
-    value.len() == 64 && value.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
 fn validate_metadata(artifact: &HeuristicArtifact) -> Result<(), &'static str> {
@@ -217,7 +220,9 @@ pub fn admit_heuristic(
 ) -> HeuristicAdmission {
     let message = artifact.canonical_bytes();
     let sig_result = match expected_signer {
-        Some(pk) => verify_hybrid_signature_from(&message, &artifact.signature, pk, require_full_slh_dsa),
+        Some(pk) => {
+            verify_hybrid_signature_from(&message, &artifact.signature, pk, require_full_slh_dsa)
+        }
         None => verify_hybrid_signature(&message, &artifact.signature, require_full_slh_dsa),
     };
     if let Err(err) = sig_result {
@@ -231,7 +236,13 @@ pub fn admit_heuristic(
     }
 
     if let Err(err) = validate_metadata(artifact) {
-        return reject(&artifact.id, true, false, format!("invalid metadata: {err}"), None);
+        return reject(
+            &artifact.id,
+            true,
+            false,
+            format!("invalid metadata: {err}"),
+            None,
+        );
     }
 
     let params_valid = alpha > 0.0
@@ -344,7 +355,12 @@ mod tests {
         assert_eq!(quarantined.decision, HeuristicDecision::Quarantined);
         assert!(quarantined.signature_verified);
         assert!(quarantined.metadata_valid);
-        assert!(!quarantined.certificate.expect("certificate present").admitted);
+        assert!(
+            !quarantined
+                .certificate
+                .expect("certificate present")
+                .admitted
+        );
 
         let empty = admit_heuristic(&artifact, Some(&pk), true, 128, &[], 0.05, 0.10);
         assert_eq!(empty.decision, HeuristicDecision::Quarantined);
