@@ -3,6 +3,7 @@
 pub mod assumption_ladder;
 pub mod eprocess;
 pub mod firewall;
+pub mod heuristics;
 pub mod inclusion;
 pub mod merkle;
 pub mod receipts;
