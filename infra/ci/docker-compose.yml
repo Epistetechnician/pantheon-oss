@@ -1,0 +1,49 @@
+services:
+  woodpecker-server:
+    image: woodpeckerci/woodpecker-server:v3
+    container_name: woodpecker-server
+    env_file: .env
+    environment:
+      # Hard-enforce closed registration (https://woodpecker-ci.org/docs/administration/configuration/server)
+      WOODPECKER_OPEN: "false"
+      # Default to loopback; override in .env only with a non-sslip.io HTTPS domain (https://woodpecker-ci.org/docs/administration/configuration/server)
+      WOODPECKER_HOST: "${WOODPECKER_HOST:-http://127.0.0.1:8000}"
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - woodpecker-server-data:/var/lib/woodpecker
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  woodpecker-agent:
+    image: woodpeckerci/woodpecker-agent:v3
+    container_name: woodpecker-agent
+    command: agent
+    environment:
+      - WOODPECKER_SERVER=woodpecker-server:9000
+      - WOODPECKER_AGENT_SECRET=${WOODPECKER_AGENT_SECRET}
+      # Cap concurrency at 1 for 2 vCPU / 4 GB runners (https://woodpecker-ci.org/docs/administration/configuration/agent)
+      - WOODPECKER_MAX_WORKFLOWS=1
+      # Shared host build cache across step containers (https://woodpecker-ci.org/docs/administration/configuration/backends/docker)
+      - WOODPECKER_BACKEND_DOCKER_VOLUMES=/var/cache/pantheon-ci:/var/cache/pantheon-ci
+    volumes:
+      - woodpecker-agent-config:/etc/woodpecker
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - woodpecker-server
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  woodpecker-server-data:
+  woodpecker-agent-config:
